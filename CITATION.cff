@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: i18n-screenshot-matrix-runner
+abstract: "Capture screenshots of key routes across locales and flag text overflow in each rendering."
+authors:
+  - name: "Justin Are"
+license: MIT
+repository-code: https://github.com/jare20895/i18n-screenshot-matrix-runner

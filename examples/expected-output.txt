@@ -1,0 +1,2 @@
+en-US (ltr): en-US.png
+ar-EG (rtl): ar-EG.png

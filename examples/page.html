@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Locale check</title></head>
+<body style="font:20px sans-serif;margin:24px">
+  <h1 id="title">Hello</h1>
+  <p id="info"></p>
+  <script>
+    const d = new Date(Date.UTC(2026, 9, 23, 12, 0, 0));
+    document.getElementById("info").textContent =
+      navigator.language + " | " + Intl.DateTimeFormat().resolvedOptions().timeZone + " | " +
+      new Intl.DateTimeFormat(navigator.language, { dateStyle: "long" }).format(d);
+  </script>
+</body>
+</html>

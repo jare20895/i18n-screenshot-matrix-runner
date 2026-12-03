@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Overflow check</title>
+<style>
+  body { font: 16px sans-serif; margin: 24px; }
+  #buy { width: 120px; white-space: nowrap; overflow: hidden; border: 1px solid #888; padding: 4px; }
+</style>
+</head>
+<body>
+  <h1 id="title">Checkout</h1>
+  <div id="buy"></div>
+  <p id="source"></p>
+  <script>
+    // ?source=url reads ?lang=, ?source=cookie reads the "lang" cookie, otherwise navigator.language.
+    const params = new URLSearchParams(location.search);
+    const source = params.get("source") || "navigator";
+    const cookie = (document.cookie.match(/(?:^|; )lang=([^;]*)/) || [])[1];
+    const lang = source === "url" ? params.get("lang") : source === "cookie" ? decodeURIComponent(cookie || "") : navigator.language;
+    const labels = { en: "Buy now", de: "Jetzt kaufen und Versandkosten sparen" };
+    document.getElementById("buy").textContent = labels[(lang || "en").split("-")[0]] || labels.en;
+    document.getElementById("source").textContent = source + ": " + lang;
+  </script>
+</body>
+</html>
